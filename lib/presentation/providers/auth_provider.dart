@@ -1,3 +1,4 @@
+import 'dart:io';
 import 'package:flutter/foundation.dart';
 import '../../data/models/user_model.dart';
 import '../../data/repositories/auth_repository.dart';
@@ -172,6 +173,19 @@ class AuthProvider extends ChangeNotifier {
       notifyListeners();
       return false;
     }
+  }
+
+  Future<bool> updateProfilePhoto(File image) async {
+    final result = await _authRepository.updateProfilePhoto(image);
+
+    if (result.success) {
+      return true;
+    }
+
+    _error = result.message;
+    notifyListeners();
+
+    return false;
   }
 
   /// Efface l'erreur

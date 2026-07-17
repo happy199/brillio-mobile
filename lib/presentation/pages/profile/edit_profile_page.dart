@@ -35,7 +35,10 @@ class _EditProfilePageState extends State<EditProfilePage> {
     _cityController = TextEditingController(text: user?.city);
     _linkedinController = TextEditingController(text: user?.linkedinUrl);
     _selectedCountry = user?.country;
-    _dateOfBirth = user?.dateOfBirth;
+    _dateOfBirth = user?.dateOfBirth != null
+    ? DateTime.parse(user!.dateOfBirth!)
+    : null;
+    
   }
 
   @override
@@ -97,10 +100,16 @@ class _EditProfilePageState extends State<EditProfilePage> {
       linkedinUrl: _linkedinController.text.trim().isNotEmpty
           ? _linkedinController.text.trim()
           : null,
-      dateOfBirth: _dateOfBirth,
-      profilePhoto: _selectedImage,
+      dateOfBirth: _dateOfBirth?.toIso8601String(),
     );
 
+    bool photoUpdated = true;
+
+    if (_selectedImage != null) {
+      photoUpdated = await authProvider.updateProfilePhoto(
+        _selectedImage!,
+      );
+    }
     setState(() => _isLoading = false);
 
     if (success && mounted) {

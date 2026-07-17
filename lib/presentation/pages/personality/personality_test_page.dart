@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:provider/provider.dart';
+//import 'package:provider/provider.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../data/models/personality_model.dart';
 import '../../../data/repositories/personality_repository.dart';
@@ -174,7 +174,7 @@ class _PersonalityTestPageState extends State<PersonalityTestPage> {
             child: Column(
               children: [
                 Text(
-                  question.question,
+                  question.text,
                   style: const TextStyle(
                     fontSize: 20,
                     fontWeight: FontWeight.w600,
