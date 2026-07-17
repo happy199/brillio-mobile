@@ -13,8 +13,8 @@ class DocumentRepository {
     try {
       final response = await _apiService.get('/documents');
 
-      if (response['success'] == true) {
-        final List<dynamic> data = response['data'] ?? [];
+      if (response.success == true) {
+        final List<dynamic> data = response.data ?? [];
         final documents = data
             .map((json) => AcademicDocument.fromJson(json))
             .toList();
@@ -27,7 +27,7 @@ class DocumentRepository {
 
       return DocumentsResult(
         success: false,
-        message: response['message'] ?? 'Erreur lors du chargement',
+        message: response.message ?? 'Erreur lors du chargement',
       );
     } catch (e) {
       return DocumentsResult(
@@ -84,8 +84,8 @@ class DocumentRepository {
       final response = await _apiService.delete('/documents/$documentId');
 
       return DeleteResult(
-        success: response['success'] == true,
-        message: response['message'],
+        success: response.success == true,
+        message: response.message,
       );
     } catch (e) {
       return DeleteResult(

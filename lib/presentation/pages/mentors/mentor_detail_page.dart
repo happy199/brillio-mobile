@@ -20,8 +20,8 @@ class MentorDetailPage extends StatefulWidget {
 
 class _MentorDetailPageState extends State<MentorDetailPage> {
   late final MentorRepository _repository;
-  MentorDetail? _mentor;
-  bool _isLoading = true;
+  MentorModel? _mentor;
+  bool _isLoading = true; 
   String? _error;
 
   @override
@@ -298,7 +298,7 @@ class _MentorDetailPageState extends State<MentorDetailPage> {
   }
 
   Widget _buildRoadmap() {
-    if (_mentor!.roadmapSteps.isEmpty) {
+    if (_mentor!.roadmap.isEmpty) {
       return Container(
         padding: const EdgeInsets.all(20),
         decoration: BoxDecoration(
@@ -317,10 +317,10 @@ class _MentorDetailPageState extends State<MentorDetailPage> {
     return ListView.builder(
       shrinkWrap: true,
       physics: const NeverScrollableScrollPhysics(),
-      itemCount: _mentor!.roadmapSteps.length,
+      itemCount: _mentor!.roadmap.length,
       itemBuilder: (context, index) {
-        final step = _mentor!.roadmapSteps[index];
-        final isLast = index == _mentor!.roadmapSteps.length - 1;
+        final step = _mentor!.roadmap[index];
+        final isLast = index == _mentor!.roadmap.length - 1;
 
         return IntrinsicHeight(
           child: Row(
@@ -479,8 +479,13 @@ class _MentorDetailPageState extends State<MentorDetailPage> {
     }
   }
 
-  String _formatDateRange(DateTime? start, DateTime? end) {
-    if (start == null) return '';
+
+  String _formatDateRange(String ? startDate, String? endDate) {
+    if (startDate == null) return '';
+
+    final start = DateTime.parse(startDate);
+
+    final end = endDate != null ? DateTime.parse(endDate) : null;
 
     final startStr = '${_monthName(start.month)} ${start.year}';
     if (end == null) {
@@ -490,6 +495,7 @@ class _MentorDetailPageState extends State<MentorDetailPage> {
     return '$startStr - $endStr';
   }
 
+  
   String _monthName(int month) {
     const months = [
       'Jan', 'Fév', 'Mar', 'Avr', 'Mai', 'Juin',

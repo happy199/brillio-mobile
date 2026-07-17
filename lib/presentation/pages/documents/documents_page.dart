@@ -42,7 +42,7 @@ class _DocumentsPageState extends State<DocumentsPage> {
 
   Future<void> _uploadDocument() async {
     // Sélectionner un fichier
-    final result = await FilePicker.platform.pickFiles(
+    final result = await FilePicker.pickFiles(
       type: FileType.custom,
       allowedExtensions: ['pdf', 'jpg', 'jpeg', 'png'],
     );

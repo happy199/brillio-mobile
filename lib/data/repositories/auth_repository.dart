@@ -1,3 +1,4 @@
+import 'dart:io';
 import '../models/user_model.dart';
 import '../services/api_service.dart';
 import '../../core/constants/api_constants.dart';
@@ -122,7 +123,7 @@ class AuthRepository {
     String? password,
     String? passwordConfirmation,
   }) async {
-    final body = <String, dynamic>{};
+    final body = <String, String>{};
 
     if (name != null) body['name'] = name;
     if (email != null) body['email'] = email;
@@ -133,9 +134,12 @@ class AuthRepository {
     if (linkedinUrl != null) body['linkedin_url'] = linkedinUrl;
     if (password != null) {
       body['password'] = password;
-      body['password_confirmation'] = passwordConfirmation;
-    }
 
+      if (passwordConfirmation != null) {
+        body['password_confirmation'] = passwordConfirmation;
+      }
+    }
+   
     final response = await _apiService.put(
       ApiConstants.updateProfile,
       body: body,
@@ -150,6 +154,25 @@ class AuthRepository {
     return AuthResult.error(
       message: response.message ?? 'Erreur lors de la mise à jour',
       errors: response.errors,
+    );
+  }
+
+
+    Future<AuthResult> updateProfilePhoto(File image) async {
+
+    final response = await _apiService.uploadFile(
+      ApiConstants.updateProfilePhoto,
+      image,
+      fieldName: 'profile_photo',
+    );
+
+
+    if (response['success'] == true) {
+      return AuthResult.success();
+    }
+    
+    return AuthResult.error(
+      message: response['message'] ?? 'Erreur lors de l\'upload',
     );
   }
 

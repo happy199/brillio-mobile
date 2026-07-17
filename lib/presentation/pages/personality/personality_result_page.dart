@@ -103,22 +103,22 @@ class PersonalityResultPage extends StatelessWidget {
                 _TraitBar(
                   leftLabel: 'Introverti (I)',
                   rightLabel: 'Extraverti (E)',
-                  value: (result.traitsScores!['E'] ?? 50) / 100,
+                  value: (result.traitsScores['E'] ?? 50) / 100,
                 ),
                 _TraitBar(
                   leftLabel: 'Sensation (S)',
                   rightLabel: 'Intuition (N)',
-                  value: (result.traitsScores!['N'] ?? 50) / 100,
+                  value: (result.traitsScores['N'] ?? 50) / 100,
                 ),
                 _TraitBar(
                   leftLabel: 'Pensée (T)',
                   rightLabel: 'Sentiment (F)',
-                  value: (result.traitsScores!['F'] ?? 50) / 100,
+                  value: (result.traitsScores['F'] ?? 50) / 100,
                 ),
                 _TraitBar(
                   leftLabel: 'Jugement (J)',
                   rightLabel: 'Perception (P)',
-                  value: (result.traitsScores!['P'] ?? 50) / 100,
+                  value: (result.traitsScores['P'] ?? 50) / 100,
                 ),
               ],
 
