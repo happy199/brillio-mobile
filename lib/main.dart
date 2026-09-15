@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
+import '../../widgets/loading_dots.dart';
 import 'core/theme/app_theme.dart';
 import 'data/services/api_service.dart';
 import 'data/models/personality_model.dart';
-import 'presentation/pages/auth/login_page.dart';
+import 'presentation/pages/auth/login_page.dart'; 
 import 'presentation/pages/auth/register_page.dart';
 import 'presentation/pages/home_page.dart';
 import 'presentation/pages/chat/chat_page.dart';
@@ -17,6 +19,8 @@ import 'presentation/pages/documents/documents_page.dart';
 import 'presentation/pages/profile/edit_profile_page.dart';
 import 'presentation/providers/auth_provider.dart';
 import 'presentation/providers/chat_provider.dart';
+import 'presentation/pages/onboarding/onboarding_page.dart';
+
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
@@ -48,15 +52,18 @@ class BrillioApp extends StatelessWidget {
         themeMode: ThemeMode.light,
         home: const SplashScreen(),
         routes: {
+          '/onboarding': (context) => const OnboardingPage(),
           '/login': (context) => const LoginPage(),
           '/register': (context) => const RegisterPage(),
           '/home': (context) => const HomePage(),
+          '/splash': (context) => const SplashScreen(),
           '/chat': (context) => const ChatPage(),
           '/mentors': (context) => const MentorsListPage(),
           '/documents': (context) => const DocumentsPage(),
           '/personality-intro': (context) => const PersonalityTestIntroPage(),
           '/personality-test': (context) => const PersonalityTestPage(),
           '/edit-profile': (context) => const EditProfilePage(),
+          
         },
         onGenerateRoute: (settings) {
           // Route dynamique pour le détail mentor
@@ -95,9 +102,16 @@ class _SplashScreenState extends State<SplashScreen> {
     _checkAuth();
   }
 
+
   Future<void> _checkAuth() async {
     final authProvider = context.read<AuthProvider>();
     await authProvider.initialize();
+
+    final prefs = await SharedPreferences.getInstance();
+    //a supprimer après le test de l'onboarding
+    await prefs.remove('onboarding_done');
+
+    final onboardingDone = prefs.getBool('onboarding_done') ?? false;
 
     if (!mounted) return;
 
@@ -106,7 +120,9 @@ class _SplashScreenState extends State<SplashScreen> {
 
     if (!mounted) return;
 
-    if (authProvider.isLoggedIn) {
+    if (!onboardingDone) {
+      Navigator.of(context).pushReplacementNamed('/onboarding');
+    } else if (authProvider.isLoggedIn) {
       Navigator.of(context).pushReplacementNamed('/home');
     } else {
       Navigator.of(context).pushReplacementNamed('/login');
@@ -116,63 +132,67 @@ class _SplashScreenState extends State<SplashScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppTheme.primaryColor,
-      body: Center(
+      backgroundColor: Colors.transparent,
+      body :Container(
+        width: double.infinity,
+        height: double.infinity,
+        decoration: const BoxDecoration(
+          gradient: AppTheme.primaryGradient,
+        ),
+      child: Center(
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             // Logo
+            
             Container(
-              width: 120,
-              height: 120,
+              width: 80.5,
+              height: 80.5,
               decoration: BoxDecoration(
-                color: Colors.white,
-                borderRadius: BorderRadius.circular(30),
-                boxShadow: [
-                  BoxShadow(
-                    color: Colors.black.withOpacity(0.2),
-                    blurRadius: 20,
-                    offset: const Offset(0, 10),
-                  ),
-                ],
+                color: Color(0xFF000000), // couleur du rectangle Figma
+                borderRadius: BorderRadius.circular(8.75), 
               ),
-              child: const Icon(
-                Icons.school,
-                size: 60,
-                color: AppTheme.primaryColor,
+              child: Image.asset(
+                'assets/images/+1000 Inscrits Brillio 1.png',
+                width: 84,
+                height: 84,
               ),
             ),
-            const SizedBox(height: 24),
 
-            // Nom de l'app
-            const Text(
+            const SizedBox(height: 16),
+
+            // Nom de l'application
+            Text(
               'Brillio',
               style: TextStyle(
-                fontSize: 40,
-                fontWeight: FontWeight.bold,
-                color: Colors.white,
+                fontFamily:'Croogla',
+                fontSize: 36,
+                color: Color(0xFFFFFFFF),
               ),
             ),
-            const SizedBox(height: 8),
 
-            // Slogan
+            const SizedBox(height: 4),
+
+            //Slogan
             Text(
               'Ton avenir, ton choix',
               style: TextStyle(
-                fontSize: 18,
-                color: Colors.white.withOpacity(0.9),
+                fontFamily:'TTFirsNeue',
+                fontSize: 16,
+                color: Color(0xFFFFFFFF),
               ),
             ),
-            const SizedBox(height: 48),
 
-            // Indicateur de chargement
-            const CircularProgressIndicator(
-              color: Colors.white,
-              strokeWidth: 3,
-            ),
+            const SizedBox(height: 20),
+
+            const LoadingDots(),
+
+            
           ],
         ),
       ),
+    ),
     );
   }
 }
+

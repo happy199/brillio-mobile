@@ -20,13 +20,13 @@ class PersonalityTestIntroPage extends StatelessWidget {
                 width: 150,
                 height: 150,
                 decoration: BoxDecoration(
-                  color: AppTheme.primaryColor.withOpacity(0.1),
+                  color: AppTheme.primaryColor1.withOpacity(0.1),
                   shape: BoxShape.circle,
                 ),
                 child: const Icon(
                   Icons.psychology,
                   size: 80,
-                  color: AppTheme.primaryColor,
+                  color: AppTheme.primaryColor1,
                 ),
               ),
               const SizedBox(height: 40),
@@ -125,12 +125,12 @@ class _InfoCard extends StatelessWidget {
             width: 48,
             height: 48,
             decoration: BoxDecoration(
-              color: AppTheme.primaryColor.withOpacity(0.1),
+              color: AppTheme.primaryColor1.withOpacity(0.1),
               borderRadius: BorderRadius.circular(12),
             ),
             child: Icon(
               icon,
-              color: AppTheme.primaryColor,
+              color: AppTheme.primaryColor1,
             ),
           ),
           const SizedBox(width: 16),

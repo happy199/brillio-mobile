@@ -5,42 +5,58 @@ class AppTheme {
   AppTheme._();
 
   // ============ COULEURS PRINCIPALES ============
-  static const Color primaryColor = Color(0xFF6366F1); // Indigo
-  static const Color primaryLight = Color(0xFF818CF8);
+  static const LinearGradient primaryGradient = LinearGradient(
+    begin: Alignment.bottomCenter,
+    end: Alignment.topCenter,
+    colors: [
+      Color(0xFF855DE9),
+      Color(0xFF5C34D0),
+      Color(0xFF3D58AF),
+    ],
+    stops: [0.0, 0.5, 1.0],
+  );
+  static const Color primaryColor1 = Color(0xFF5C34D0);
+  static const Color primaryColor2 = Color(0xFF3D58AF);
   static const Color primaryDark = Color(0xFF4F46E5);
 
-  static const Color secondaryColor = Color(0xFF8B5CF6); // Violet
-  static const Color accentColor = Color(0xFFEC4899); // Pink
+  static const Color secondaryColor1 = Color(0xFF855de9); // Violet
+  static const Color secondaryColor2 = Color(0xFF0A66C2); // Bleu
+  static const Color secondaryColor3 = Color(0xFFfe6d37);
+  static const Color secondaryColor4 = Color(0xFFe84090);
+  static const Color secondaryColor5 = Color(0xFF00bf63);
+  static const Color accentColor = secondaryColor4;
+  static const Color indicatorColor1 = Color(0xFF855DE9);
+  static const Color indicatorColor2 = Color(0xFFE2DEFB);
 
   // ============ COULEURS NEUTRES ============
-  static const Color backgroundColor = Color(0xFFF9FAFB);
+  static const Color backgroundColor = Color(0xFFFFFFFF);
   static const Color surfaceColor = Colors.white;
   static const Color cardColor = Colors.white;
 
-  static const Color textPrimary = Color(0xFF1F2937);
-  static const Color textSecondary = Color(0xFF6B7280);
-  static const Color textHint = Color(0xFF9CA3AF);
+  static const Color textPrimary = Color(0xFF000000);
+  static const Color textSecondary = Color(0xFF000000);
+  static const Color textHint = Color(0xFF9997AC);
 
   // ============ COULEURS D'ÉTAT ============
-  static const Color successColor = Color(0xFF22C55E);
+  static const Color successColor = secondaryColor5;
   static const Color errorColor = Color(0xFFEF4444);
-  static const Color warningColor = Color(0xFFF59E0B);
-  static const Color infoColor = Color(0xFF3B82F6);
+  static const Color warningColor = secondaryColor3;
+  static const Color infoColor = secondaryColor2;
 
   // ============ COULEURS PAR TYPE ============
-  static const Color jeuneColor = Color(0xFF3B82F6); // Bleu
-  static const Color mentorColor = Color(0xFF8B5CF6); // Violet
+  static const Color jeuneColor = secondaryColor2; // Bleu
+  static const Color mentorColor = secondaryColor1; // Violet
 
   // ============ THÈME CLAIR ============
   static ThemeData get lightTheme {
     return ThemeData(
       useMaterial3: true,
       brightness: Brightness.light,
-      primaryColor: primaryColor,
+      primaryColor: primaryColor1,
       scaffoldBackgroundColor: backgroundColor,
       colorScheme: const ColorScheme.light(
-        primary: primaryColor,
-        secondary: secondaryColor,
+        primary: primaryColor1,
+        secondary: secondaryColor1,
         surface: surfaceColor,
         error: errorColor,
       ),
@@ -64,7 +80,7 @@ class AppTheme {
       ),
       elevatedButtonTheme: ElevatedButtonThemeData(
         style: ElevatedButton.styleFrom(
-          backgroundColor: primaryColor,
+          backgroundColor: primaryColor1,
           foregroundColor: Colors.white,
           elevation: 0,
           padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 14),
@@ -79,8 +95,8 @@ class AppTheme {
       ),
       outlinedButtonTheme: OutlinedButtonThemeData(
         style: OutlinedButton.styleFrom(
-          foregroundColor: primaryColor,
-          side: const BorderSide(color: primaryColor),
+          foregroundColor: primaryColor1,
+          side: const BorderSide(color: primaryColor1),
           padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 14),
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(12),
@@ -89,7 +105,7 @@ class AppTheme {
       ),
       textButtonTheme: TextButtonThemeData(
         style: TextButton.styleFrom(
-          foregroundColor: primaryColor,
+          foregroundColor: primaryColor1,
         ),
       ),
       inputDecorationTheme: InputDecorationTheme(
@@ -105,7 +121,7 @@ class AppTheme {
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(12),
-          borderSide: const BorderSide(color: primaryColor, width: 2),
+          borderSide: const BorderSide(color: primaryColor1, width: 2),
         ),
         errorBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(12),
@@ -117,13 +133,13 @@ class AppTheme {
       ),
       bottomNavigationBarTheme: const BottomNavigationBarThemeData(
         backgroundColor: surfaceColor,
-        selectedItemColor: primaryColor,
+        selectedItemColor: primaryColor1,
         unselectedItemColor: textSecondary,
         type: BottomNavigationBarType.fixed,
         elevation: 8,
       ),
       floatingActionButtonTheme: const FloatingActionButtonThemeData(
-        backgroundColor: primaryColor,
+        backgroundColor: primaryColor1,
         foregroundColor: Colors.white,
       ),
       snackBarTheme: SnackBarThemeData(
@@ -179,11 +195,11 @@ class AppTheme {
     return ThemeData(
       useMaterial3: true,
       brightness: Brightness.dark,
-      primaryColor: primaryLight,
+      primaryColor: primaryColor1,
       scaffoldBackgroundColor: const Color(0xFF111827),
       colorScheme: const ColorScheme.dark(
-        primary: primaryLight,
-        secondary: secondaryColor,
+        primary: primaryColor1,
+        secondary: secondaryColor1,
         surface: Color(0xFF1F2937),
         error: errorColor,
       ),

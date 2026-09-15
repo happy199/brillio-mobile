@@ -10,6 +10,9 @@ dependencies:
   flutter:
     sdk: flutter
 
+  # Splash Screen
+  flutter_native_splash: ^2.1.0
+  
   # UI
   cupertino_icons: ^1.0.6
   flutter_svg: ^2.0.9
@@ -51,6 +54,7 @@ dev_dependencies:
   flutter_lints: ^3.0.1
   build_runner: ^2.4.8
   json_serializable: ^6.7.1
+  flutter_launcher_icons: ^0.14.4
 
 flutter:
   uses-material-design: true
@@ -60,12 +64,44 @@ flutter:
     - assets/icons/
 
   fonts:
-    - family: Poppins
+    - family: TTFirsNeue
       fonts:
-        - asset: assets/fonts/Poppins-Regular.ttf
-        - asset: assets/fonts/Poppins-Medium.ttf
+        - asset: assets/fonts/TT Firs Neue/TTFirsNeue-Regular.ttf
+          weight: 400
+        - asset: assets/fonts/TT Firs Neue/TTFirsNeue-Medium.ttf
           weight: 500
-        - asset: assets/fonts/Poppins-SemiBold.ttf
+        - asset: assets/fonts/TT Firs Neue/TTFirsNeue-Bold.ttf
           weight: 600
-        - asset: assets/fonts/Poppins-Bold.ttf
-          weight: 700
+        - asset: assets/fonts/TT Firs Neue/TTFirsNeue-DemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/Heading Now Trial/HeadingNowTrial-05Medium.ttf
+          weight: 500
+    - family: Croogla
+      fonts:
+        - asset: assets/fonts/Croogla/Croogla4F.ttf
+          weight: 400
+
+flutter_launcher_icons:
+  android: true
+  ios: true
+  image_path: "assets/images/+1000 Inscrits Brillio 1.png"
+  min_sdk_android: 21
+
+flutter_native_splash:
+  color: "#ffffff"
+  image: "assets/images/LOGO BRILLIO NOIR.png"
+  #background_image: assets/images/background_splash.png
+  #branding: assets/images/brillio_brand.png
+  #color_dark: "#121212"
+  #image_dark: assets/logo-development.png
+  #branding_dark: assets/branding-development.png
+
+  android_12:
+    color: "#ffffff"
+    image: "assets/images/LOGO BRILLIO NOIR.png"
+    icon_background_color: "#ffffff"
+    #branding: "assets/images/brillio_brand.png"
+    #image_dark: assets/logo-development.png
+    #icon_background_color_dark: "#121212"
+    
+        

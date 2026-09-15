@@ -110,13 +110,13 @@ class _ChatPageState extends State<ChatPage> {
             width: 80,
             height: 80,
             decoration: BoxDecoration(
-              color: AppTheme.primaryColor.withOpacity(0.1),
+              color: AppTheme.primaryColor1.withOpacity(0.1),
               shape: BoxShape.circle,
             ),
             child: const Icon(
               Icons.psychology,
               size: 40,
-              color: AppTheme.primaryColor,
+              color: AppTheme.primaryColor1,
             ),
           ),
           const SizedBox(height: 24),
@@ -277,7 +277,7 @@ class _MessageBubble extends StatelessWidget {
         ),
         padding: const EdgeInsets.all(16),
         decoration: BoxDecoration(
-          color: isUser ? AppTheme.primaryColor : Colors.grey.shade100,
+          color: isUser ? AppTheme.primaryColor1 : Colors.grey.shade100,
           borderRadius: BorderRadius.circular(16).copyWith(
             bottomRight: isUser ? const Radius.circular(4) : null,
             bottomLeft: !isUser ? const Radius.circular(4) : null,
@@ -311,16 +311,16 @@ class _SuggestionChip extends StatelessWidget {
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
         decoration: BoxDecoration(
-          color: AppTheme.primaryColor.withOpacity(0.1),
+          color: AppTheme.primaryColor1.withOpacity(0.1),
           borderRadius: BorderRadius.circular(20),
           border: Border.all(
-            color: AppTheme.primaryColor.withOpacity(0.3),
+            color: AppTheme.primaryColor1.withOpacity(0.3),
           ),
         ),
         child: Text(
           label,
           style: const TextStyle(
-            color: AppTheme.primaryColor,
+            color: AppTheme.primaryColor1,
             fontWeight: FontWeight.w500,
           ),
         ),

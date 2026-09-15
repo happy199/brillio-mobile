@@ -238,7 +238,7 @@ class _FilterChip extends StatelessWidget {
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 16),
         decoration: BoxDecoration(
-          color: isSelected ? AppTheme.primaryColor : Colors.grey.shade100,
+          color: isSelected ? AppTheme.primaryColor1 : Colors.grey.shade100,
           borderRadius: BorderRadius.circular(18),
         ),
         child: Center(

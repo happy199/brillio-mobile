@@ -163,7 +163,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
                   children: [
                     CircleAvatar(
                       radius: 50,
-                      backgroundColor: AppTheme.primaryColor.withOpacity(0.1),
+                      backgroundColor: AppTheme.primaryColor1.withOpacity(0.1),
                       backgroundImage: _selectedImage != null
                           ? FileImage(_selectedImage!)
                           : (user?.profilePhotoUrl != null
@@ -176,7 +176,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
                               style: const TextStyle(
                                 fontSize: 36,
                                 fontWeight: FontWeight.bold,
-                                color: AppTheme.primaryColor,
+                                color: AppTheme.primaryColor1,
                               ),
                             )
                           : null,
@@ -188,7 +188,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
                         width: 32,
                         height: 32,
                         decoration: BoxDecoration(
-                          color: AppTheme.primaryColor,
+                          color: AppTheme.primaryColor1,
                           shape: BoxShape.circle,
                           border: Border.all(color: Colors.white, width: 2),
                         ),

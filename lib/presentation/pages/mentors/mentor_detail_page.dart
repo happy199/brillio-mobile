@@ -276,7 +276,7 @@ class _MentorDetailPageState extends State<MentorDetailPage> {
                 style: TextStyle(
                   fontSize: 15,
                   fontWeight: FontWeight.w500,
-                  color: isLink ? AppTheme.primaryColor : Colors.black87,
+                  color: isLink ? AppTheme.primaryColor1 : Colors.black87,
                   decoration: isLink ? TextDecoration.underline : null,
                 ),
               ),
