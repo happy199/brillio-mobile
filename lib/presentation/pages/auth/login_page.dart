@@ -66,7 +66,7 @@ class _LoginPageState extends State<LoginPage> {
                         width: 80,
                         height: 80,
                         decoration: BoxDecoration(
-                          color: AppTheme.primaryColor,
+                          color: AppTheme.primaryColor1,
                           borderRadius: BorderRadius.circular(20),
                         ),
                         child: const Icon(
@@ -81,7 +81,7 @@ class _LoginPageState extends State<LoginPage> {
                         style: TextStyle(
                           fontSize: 32,
                           fontWeight: FontWeight.bold,
-                          color: AppTheme.primaryColor,
+                          color: AppTheme.primaryColor1,
                         ),
                       ),
                       const SizedBox(height: 8),

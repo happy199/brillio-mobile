@@ -28,8 +28,8 @@ class PersonalityResultPage extends StatelessWidget {
                 decoration: BoxDecoration(
                   gradient: LinearGradient(
                     colors: [
-                      AppTheme.primaryColor,
-                      AppTheme.primaryColor.withOpacity(0.7),
+                      AppTheme.primaryColor1,
+                      AppTheme.primaryColor1.withOpacity(0.7),
                     ],
                     begin: Alignment.topLeft,
                     end: Alignment.bottomRight,
@@ -37,7 +37,7 @@ class PersonalityResultPage extends StatelessWidget {
                   shape: BoxShape.circle,
                   boxShadow: [
                     BoxShadow(
-                      color: AppTheme.primaryColor.withOpacity(0.3),
+                      color: AppTheme.primaryColor1.withOpacity(0.3),
                       blurRadius: 20,
                       offset: const Offset(0, 10),
                     ),
@@ -103,22 +103,22 @@ class PersonalityResultPage extends StatelessWidget {
                 _TraitBar(
                   leftLabel: 'Introverti (I)',
                   rightLabel: 'Extraverti (E)',
-                  value: (result.traitsScores!['E'] ?? 50) / 100,
+                  value: (result.traitsScores['E'] ?? 50) / 100,
                 ),
                 _TraitBar(
                   leftLabel: 'Sensation (S)',
                   rightLabel: 'Intuition (N)',
-                  value: (result.traitsScores!['N'] ?? 50) / 100,
+                  value: (result.traitsScores['N'] ?? 50) / 100,
                 ),
                 _TraitBar(
                   leftLabel: 'Pensée (T)',
                   rightLabel: 'Sentiment (F)',
-                  value: (result.traitsScores!['F'] ?? 50) / 100,
+                  value: (result.traitsScores['F'] ?? 50) / 100,
                 ),
                 _TraitBar(
                   leftLabel: 'Jugement (J)',
                   rightLabel: 'Perception (P)',
-                  value: (result.traitsScores!['P'] ?? 50) / 100,
+                  value: (result.traitsScores['P'] ?? 50) / 100,
                 ),
               ],
 
@@ -129,7 +129,7 @@ class PersonalityResultPage extends StatelessWidget {
                 width: double.infinity,
                 padding: const EdgeInsets.all(20),
                 decoration: BoxDecoration(
-                  color: AppTheme.primaryColor.withOpacity(0.1),
+                  color: AppTheme.primaryColor1.withOpacity(0.1),
                   borderRadius: BorderRadius.circular(16),
                 ),
                 child: Column(
@@ -139,7 +139,7 @@ class PersonalityResultPage extends StatelessWidget {
                       children: [
                         Icon(
                           Icons.lightbulb_outline,
-                          color: AppTheme.primaryColor,
+                          color: AppTheme.primaryColor1,
                         ),
                         const SizedBox(width: 8),
                         const Text(
@@ -252,7 +252,7 @@ class _TraitBar extends StatelessWidget {
                 leftLabel,
                 style: TextStyle(
                   fontSize: 12,
-                  color: value < 0.5 ? AppTheme.primaryColor : Colors.grey.shade600,
+                  color: value < 0.5 ? AppTheme.primaryColor1 : Colors.grey.shade600,
                   fontWeight: value < 0.5 ? FontWeight.w600 : FontWeight.normal,
                 ),
               ),
@@ -260,7 +260,7 @@ class _TraitBar extends StatelessWidget {
                 rightLabel,
                 style: TextStyle(
                   fontSize: 12,
-                  color: value >= 0.5 ? AppTheme.primaryColor : Colors.grey.shade600,
+                  color: value >= 0.5 ? AppTheme.primaryColor1 : Colors.grey.shade600,
                   fontWeight: value >= 0.5 ? FontWeight.w600 : FontWeight.normal,
                 ),
               ),
@@ -281,7 +281,7 @@ class _TraitBar extends StatelessWidget {
                 child: Container(
                   height: 8,
                   decoration: BoxDecoration(
-                    color: AppTheme.primaryColor,
+                    color: AppTheme.primaryColor1,
                     borderRadius: BorderRadius.circular(4),
                   ),
                 ),
@@ -296,7 +296,7 @@ class _TraitBar extends StatelessWidget {
                     color: Colors.white,
                     shape: BoxShape.circle,
                     border: Border.all(
-                      color: AppTheme.primaryColor,
+                      color: AppTheme.primaryColor1,
                       width: 2,
                     ),
                   ),

@@ -82,7 +82,7 @@ class _DashboardTab extends StatelessWidget {
                 children: [
                   CircleAvatar(
                     radius: 28,
-                    backgroundColor: AppTheme.primaryColor.withOpacity(0.1),
+                    backgroundColor: AppTheme.primaryColor1.withOpacity(0.1),
                     backgroundImage: user?.profilePhotoUrl != null
                         ? NetworkImage(user!.profilePhotoUrl!)
                         : null,
@@ -92,7 +92,7 @@ class _DashboardTab extends StatelessWidget {
                             style: const TextStyle(
                               fontSize: 20,
                               fontWeight: FontWeight.bold,
-                              color: AppTheme.primaryColor,
+                              color: AppTheme.primaryColor1,
                             ),
                           )
                         : null,
@@ -130,7 +130,7 @@ class _DashboardTab extends StatelessWidget {
                     ? 'Tu es ${user?.personalityTest?.label ?? ''}'
                     : 'Découvre ton type de personnalité',
                 icon: Icons.psychology,
-                color: AppTheme.primaryColor,
+                color: AppTheme.primaryColor1,
                 isCompleted: user?.hasCompletedPersonalityTest ?? false,
                 onTap: () {
                   Navigator.of(context).pushNamed('/personality-test');
@@ -143,7 +143,7 @@ class _DashboardTab extends StatelessWidget {
                 title: 'Conseiller IA',
                 subtitle: 'Pose tes questions sur ton orientation',
                 icon: Icons.chat,
-                color: AppTheme.secondaryColor,
+                color: AppTheme.secondaryColor1,
                 onTap: () {
                   context.read<ChatProvider>().startNewConversation();
                   // Navigation vers l'onglet chat
@@ -302,8 +302,8 @@ class _TipCard extends StatelessWidget {
       decoration: BoxDecoration(
         gradient: LinearGradient(
           colors: [
-            AppTheme.primaryColor.withOpacity(0.1),
-            AppTheme.secondaryColor.withOpacity(0.1),
+            AppTheme.primaryColor1.withOpacity(0.1),
+            AppTheme.secondaryColor1.withOpacity(0.1),
           ],
         ),
         borderRadius: BorderRadius.circular(16),
@@ -313,7 +313,7 @@ class _TipCard extends StatelessWidget {
         children: [
           Icon(
             icon,
-            color: AppTheme.primaryColor,
+            color: AppTheme.primaryColor1,
           ),
           const SizedBox(width: 12),
           Expanded(

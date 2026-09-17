@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:provider/provider.dart';
+//import 'package:provider/provider.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../data/models/personality_model.dart';
 import '../../../data/repositories/personality_repository.dart';
@@ -152,7 +152,7 @@ class _PersonalityTestPageState extends State<PersonalityTestPage> {
         LinearProgressIndicator(
           value: (_currentQuestionIndex + 1) / _questions.length,
           backgroundColor: Colors.grey.shade200,
-          valueColor: const AlwaysStoppedAnimation<Color>(AppTheme.primaryColor),
+          valueColor: const AlwaysStoppedAnimation<Color>(AppTheme.primaryColor1),
         ),
 
         // Compteur de questions
@@ -174,7 +174,7 @@ class _PersonalityTestPageState extends State<PersonalityTestPage> {
             child: Column(
               children: [
                 Text(
-                  question.question,
+                  question.text,
                   style: const TextStyle(
                     fontSize: 20,
                     fontWeight: FontWeight.w600,
@@ -282,11 +282,11 @@ class _PersonalityTestPageState extends State<PersonalityTestPage> {
           padding: const EdgeInsets.all(16),
           decoration: BoxDecoration(
             color: isSelected
-                ? AppTheme.primaryColor.withOpacity(0.1)
+                ? AppTheme.primaryColor1.withOpacity(0.1)
                 : Colors.grey.shade50,
             borderRadius: BorderRadius.circular(12),
             border: Border.all(
-              color: isSelected ? AppTheme.primaryColor : Colors.grey.shade200,
+              color: isSelected ? AppTheme.primaryColor1 : Colors.grey.shade200,
               width: isSelected ? 2 : 1,
             ),
           ),
@@ -299,11 +299,11 @@ class _PersonalityTestPageState extends State<PersonalityTestPage> {
                   shape: BoxShape.circle,
                   border: Border.all(
                     color: isSelected
-                        ? AppTheme.primaryColor
+                        ? AppTheme.primaryColor1
                         : Colors.grey.shade400,
                     width: 2,
                   ),
-                  color: isSelected ? AppTheme.primaryColor : Colors.transparent,
+                  color: isSelected ? AppTheme.primaryColor1 : Colors.transparent,
                 ),
                 child: isSelected
                     ? const Icon(
@@ -320,7 +320,7 @@ class _PersonalityTestPageState extends State<PersonalityTestPage> {
                   style: TextStyle(
                     fontSize: 16,
                     fontWeight: isSelected ? FontWeight.w600 : FontWeight.normal,
-                    color: isSelected ? AppTheme.primaryColor : Colors.black87,
+                    color: isSelected ? AppTheme.primaryColor1 : Colors.black87,
                   ),
                 ),
               ),

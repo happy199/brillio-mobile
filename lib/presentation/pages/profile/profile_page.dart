@@ -33,7 +33,7 @@ class ProfilePage extends StatelessWidget {
                 children: [
                   CircleAvatar(
                     radius: 50,
-                    backgroundColor: AppTheme.primaryColor.withOpacity(0.1),
+                    backgroundColor: AppTheme.primaryColor1.withOpacity(0.1),
                     backgroundImage: user?.profilePhotoUrl != null
                         ? NetworkImage(user!.profilePhotoUrl!)
                         : null,
@@ -43,7 +43,7 @@ class ProfilePage extends StatelessWidget {
                             style: const TextStyle(
                               fontSize: 36,
                               fontWeight: FontWeight.bold,
-                              color: AppTheme.primaryColor,
+                              color: AppTheme.primaryColor1,
                             ),
                           )
                         : null,
@@ -270,7 +270,7 @@ class _ProfileItem extends StatelessWidget {
                 Text(
                   value,
                   style: TextStyle(
-                    color: isLink ? AppTheme.primaryColor : AppTheme.textPrimary,
+                    color: isLink ? AppTheme.primaryColor1 : AppTheme.textPrimary,
                     fontWeight: isLink ? FontWeight.w500 : FontWeight.normal,
                   ),
                 ),
@@ -281,7 +281,7 @@ class _ProfileItem extends StatelessWidget {
             Icon(
               Icons.open_in_new,
               size: 16,
-              color: AppTheme.primaryColor,
+              color: AppTheme.primaryColor1,
             ),
         ],
       ),

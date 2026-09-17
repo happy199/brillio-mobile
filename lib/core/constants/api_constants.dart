@@ -22,6 +22,7 @@ class ApiConstants {
   static const String user = '/auth/user';
   static const String updateProfile = '/auth/profile';
   static const String uploadPhoto = '/auth/upload-photo';
+  static const String updateProfilePhoto = '/profile/photo';
 
   // ============ ENDPOINTS PERSONALITY ============
   static const String personalityQuestions = '/personality/questions';
